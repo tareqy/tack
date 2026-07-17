@@ -7,11 +7,21 @@ options:
 settings:
   base:
     SWIFT_VERSION: "5.0"
-    CODE_SIGN_STYLE: Automatic
-    CODE_SIGN_IDENTITY: "-"
-    ENABLE_HARDENED_RUNTIME: NO
     GENERATE_INFOPLIST_FILE: YES
     ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+  configs:
+    # Debug keeps ad-hoc "Sign to Run Locally" — frictionless local build/test
+    # (make build / make unit need no signing setup or team).
+    Debug:
+      CODE_SIGN_STYLE: Manual
+      CODE_SIGN_IDENTITY: "-"
+      ENABLE_HARDENED_RUNTIME: NO
+    # Release uses automatic distribution signing under TY's team so `archive`
+    # mints/uses the Apple Distribution cert for App Store / TestFlight.
+    Release:
+      CODE_SIGN_STYLE: Automatic
+      DEVELOPMENT_TEAM: "87E99CN5WV"
+      ENABLE_HARDENED_RUNTIME: YES
 targets:
   Tack:
     type: application
