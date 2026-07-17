@@ -1,0 +1,9 @@
+# Appfile — Tack (fastlane)
+# Identity for App Store Connect / TestFlight. Values here are NON-SECRET.
+# The ASC API key is referenced BY PATH ONLY at runtime (never stored here).
+
+app_identifier("com.tareqyaghmour.tack")
+apple_id("tareqy@icloud.com")
+
+# team_id / itc_team_id are filled in once TY's ASC team id is known
+# (read from the API-key context at build time; do not hardcode a guess).

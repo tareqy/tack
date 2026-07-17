@@ -44,7 +44,7 @@ extension ChecklistDraft {
 @Observable
 final class BoardStore {
     private let context: ModelContext
-    private static let logger = Logger(subsystem: "com.tareq.Tack", category: "BoardStore")
+    private static let logger = Logger(subsystem: "com.tareqyaghmour.tack", category: "BoardStore")
 
     init(context: ModelContext) {
         self.context = context

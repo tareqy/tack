@@ -6,7 +6,7 @@ extension UTType {
     /// Custom drag payload type for Tack list columns. Declared in the app's Info.plist
     /// (`UTExportedTypeDeclarations`, conforms to `public.data`) via project.yml — same mechanism
     /// as `UTType.tackCard`.
-    static let tackList = UTType(exportedAs: "com.tareq.tack.list")
+    static let tackList = UTType(exportedAs: "com.tareqyaghmour.tack.list")
 }
 
 /// The payload carried by a list-column drag (M4 reordering). Only the list's identity travels

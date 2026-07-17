@@ -1,0 +1,89 @@
+# Fastfile — Tack TestFlight pipeline (macOS)
+#
+# Authored by Ada (CoFounder). Preparation is Ada's lane; the SUBMISSION ACT
+# (uploading to TestFlight / App Store) is TY's, via structured approval.
+# The `readiness_gate` runs before ANY upload and ABORTS the lane on findings —
+# it is the SOUL held-lane #1 earn-back instrument, non-negotiable.
+#
+# ASC auth: an App Store Connect API key (App Manager role) referenced BY PATH.
+# Set these env vars before running an upload lane (never commit key contents):
+#   ASC_KEY_ID, ASC_ISSUER_ID, ASC_KEY_PATH (path to the .p8 under
+#   ~/.appstoreconnect/private_keys/). The key file is read by fastlane at
+#   runtime; its bytes never enter the repo, a log, or this file.
+
+default_platform(:mac)
+
+APP_ID   = "com.tareqyaghmour.tack"
+SCHEME   = "Tack"
+PROJECT  = "Tack.xcodeproj"
+# Distribution build output (release-signed) — NOT the debug .build/ path.
+BUILD_DIR = File.expand_path("../.build/fastlane", __dir__)
+APP_PATH  = "#{BUILD_DIR}/Tack.app"
+GATE      = File.expand_path("~/ada/playbook/scripts/release_readiness_review.sh")
+
+platform :mac do
+  desc "Regenerate project + run unit tests (fast pre-flight)"
+  lane :verify do
+    sh("cd .. && xcodegen generate")
+    run_tests(project: PROJECT, scheme: SCHEME, only_testing: ["TackTests"])
+  end
+
+  desc "Build a release-signed, App-Store-destined archive/app"
+  lane :build_release do
+    sh("cd .. && xcodegen generate")
+    # gym drives xcodebuild archive + export with Manual/automatic signing.
+    # export_method app-store => Apple Distribution signing (requires the
+    # minted Distribution identity + provisioning; that mint is a TY 2FA step).
+    build_mac_app(
+      project: PROJECT,
+      scheme: SCHEME,
+      configuration: "Release",
+      export_method: "app-store",
+      output_directory: BUILD_DIR,
+      output_name: "Tack",
+      clean: true
+    )
+  end
+
+  desc "MANDATORY release-readiness review (Ada's covenant gate). Aborts on findings."
+  lane :readiness do
+    unless File.exist?(GATE)
+      UI.user_error!("readiness gate script missing at #{GATE}")
+    end
+    meta = File.expand_path("metadata", __dir__)
+    shots = File.expand_path("screenshots", __dir__)
+    # --require-distribution: the built app MUST carry a real Apple Distribution
+    # signature, not ad-hoc. Non-zero exit raises and stops the lane.
+    code = system(
+      "bash", GATE,
+      "--app", APP_PATH,
+      "--bundle-id", APP_ID,
+      "--project-yml", File.expand_path("../project.yml", __dir__),
+      "--metadata-dir", meta,
+      "--screenshots-dir", shots,
+      "--require-distribution"
+    )
+    UI.user_error!("Release-readiness review BLOCKED the submission. Fix findings and re-run.") unless code
+    UI.success("Release-readiness review CLEAR.")
+  end
+
+  desc "Upload to TestFlight — the SUBMISSION ACT. TY-gated; runs readiness first."
+  lane :beta do
+    build_release
+    readiness   # aborts here unless CLEAR
+    # TestFlight upload via ASC API key (path-only auth).
+    api_key = app_store_connect_api_key(
+      key_id: ENV["ASC_KEY_ID"],
+      issuer_id: ENV["ASC_ISSUER_ID"],
+      key_filepath: ENV["ASC_KEY_PATH"],
+      in_house: false
+    )
+    upload_to_testflight(
+      api_key: api_key,
+      app_identifier: APP_ID,
+      pkg: "#{BUILD_DIR}/Tack.pkg",
+      skip_waiting_for_build_processing: true
+    )
+    UI.success("Uploaded to TestFlight. (Ada prepared; TY authorized this run.)")
+  end
+end

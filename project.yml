@@ -1,6 +1,6 @@
 name: Tack
 options:
-  bundleIdPrefix: com.tareq
+  bundleIdPrefix: com.tareqyaghmour
   deploymentTarget:
     macOS: "14.0"
   createIntermediateGroups: true
@@ -19,6 +19,7 @@ targets:
     sources: [Tack]
     settings:
       base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.tareqyaghmour.tack
         # Single source of truth for the app version: with GENERATE_INFOPLIST_FILE=YES, Xcode
         # derives CFBundleShortVersionString/CFBundleVersion from these settings and STRIPS any
         # literal plist values (verified: without these, built apps carried no version keys at all).
@@ -37,10 +38,10 @@ targets:
         LSApplicationCategoryType: public.app-category.productivity
         NSPrincipalClass: NSApplication
         UTExportedTypeDeclarations:
-          - UTTypeIdentifier: com.tareq.tack.card
+          - UTTypeIdentifier: com.tareqyaghmour.tack.card
             UTTypeConformsTo: [public.data]
             UTTypeDescription: Tack Card
-          - UTTypeIdentifier: com.tareq.tack.list
+          - UTTypeIdentifier: com.tareqyaghmour.tack.list
             UTTypeConformsTo: [public.data]
             UTTypeDescription: Tack List
   TackTests:

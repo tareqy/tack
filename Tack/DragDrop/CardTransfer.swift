@@ -5,7 +5,7 @@ import UniformTypeIdentifiers
 extension UTType {
     /// Custom drag payload type for Tack cards. Declared in the app's Info.plist
     /// (`UTExportedTypeDeclarations`, conforms to `public.data`) via project.yml.
-    static let tackCard = UTType(exportedAs: "com.tareq.tack.card")
+    static let tackCard = UTType(exportedAs: "com.tareqyaghmour.tack.card")
 }
 
 /// The payload carried by a card drag. Only the card's identity travels through the drag
