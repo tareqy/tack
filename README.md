@@ -1,8 +1,8 @@
 # Tack
 
 Tack — a fast, local-first kanban board for macOS: boards → lists → cards, drag-and-drop, labels,
-due dates, board themes, JSON export/import, keyboard-driven end to end. SwiftUI + SwiftData,
-macOS 14+.
+due dates, per-card checklists, sidebar areas (board groups), board/list/calendar view modes,
+board themes, JSON export/import, keyboard-driven end to end. SwiftUI + SwiftData, macOS 14+.
 
 JSON export (⇧⌘E) and import (⇧⌘I) round-trip the full board/list/card/label graph, both from the
 File menu; import also has a button in the zero-board empty state, and offers a choice of adding
@@ -66,9 +66,11 @@ Xcode. Test-only launch flags (`--uitest --fixture <name> --store-name <name> --
 Four layers, dependencies point strictly downward:
 
 1. **Models (`Tack/Models/`, `@Model`)** — persistent state only: `Board`, `BoardList`, `Card`,
-   `CardLabel`, `LabelColor`, `BoardTheme`. SwiftData relationships are unordered, so parents
-   expose `sortedLists`/`sortedCards` computed properties — nothing reads raw relationship arrays
-   for order.
+   `CardLabel`, `Area` (sidebar board groups), and `ChecklistItem` (per-card action items; the
+   graph's fourth cascade level, Board → BoardList → Card → ChecklistItem). SwiftData relationships
+   are unordered, so parents expose `sortedLists`/`sortedCards` computed properties — nothing reads
+   raw relationship arrays for order. Supporting value types (`Codable` enums, not `@Model`):
+   `LabelColor` (fixed 8-color palette) and `BoardTheme` (preset themes + custom-hex escape hatch).
 2. **Pure logic (`Tack/Store/*.swift`, `Tack/DragDrop/DropMath.swift`)** — zero SwiftUI/SwiftData
    imports, the TDD core: `Reordering` (position math), `DropMath` (drop point → insertion index),
    `DueDateStatus` (urgency from an injected clock), `SelectionNavigation` (keyboard
@@ -120,7 +122,6 @@ Out of scope for the shipped feature set, tracked here for later:
   `NSRemindersUsageDescription` and a user-facing permission flow.
 - **Spotlight search** — index boards/cards via Core Spotlight so cards are findable
   system-wide.
-- **Checklists** — sub-item checklists within a card (Trello-parity feature).
 - **Attachments** — file/image attachments on a card.
 - **Trello import** — one-time import from a Trello JSON board export (lists, cards, labels).
 - **Board cover images** — a per-board header image, independent of the theme system.
