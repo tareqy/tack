@@ -1,0 +1,25 @@
+Tack is a fast, local-first kanban board for your Mac. Plan projects, track tasks, and organize anything into boards, lists, and cards — with drag-and-drop that feels native because it is.
+
+Everything lives on your Mac. No account, no sign-in, no cloud, no tracking. Tack never connects to the network.
+
+FEATURES
+
+- Boards, lists, and cards — the classic kanban model, built for macOS.
+- Drag-and-drop — reorder cards in a list, move them between lists, and rearrange the lists themselves.
+- Labels — tag cards with a color palette to group and scan work at a glance.
+- Due dates — set deadlines and see urgency with color-coded badges.
+- Checklists — break a card into per-item action steps and track progress.
+- Areas — group related boards together in the sidebar.
+- Multiple views — see a board as columns, as a list, or on a calendar.
+- Board themes — pick a preset look or set a custom color.
+- JSON export & import — back up or move your boards with one command; round-trips the full board, list, card, and label graph.
+- Keyboard-driven — every action has a menu item and a keyboard shortcut, so you can run the whole app without lifting your hands.
+- Undo/redo — one Command-Z reverses one action, everywhere.
+
+PRIVACY
+
+Tack is single-user and local-only. Your data is stored on your Mac and never leaves it. The app has no network access at all, collects no data, and contains no analytics or telemetry.
+
+REQUIREMENTS
+
+macOS 14 or later.

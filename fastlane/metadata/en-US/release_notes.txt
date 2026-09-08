@@ -1,0 +1,1 @@
+First release. Boards, lists, cards, drag-and-drop, labels, due dates, checklists, areas, board/list/calendar views, themes, and JSON import/export — all local, all on your Mac.

@@ -1,0 +1,1 @@
+A fast, local-first kanban board for macOS. Boards, lists, and cards you drag to reorder — with labels, due dates, and checklists. All on your Mac, no cloud.
